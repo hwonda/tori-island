@@ -322,6 +322,43 @@ function gable(parent: THREE.Object3D, color: string, wall: string, w: number, d
   m.castShadow = true;
 }
 
+/**
+ * A flat slab cut to the same outline as the picture in front of it (rounded plaque or arrow),
+ * so no rectangular corners stick out behind the rounded art. Faces +z, `depth` thick, centred.
+ */
+function backing(parent: THREE.Object3D, w: number, h: number, depth: number, color: string, x: number, y: number, z: number, dir: -1 | 0 | 1 | null = null): THREE.Mesh {
+  const s = new THREE.Shape();
+  if (dir === -1 || dir === 1) {
+    // the arrow of arrowBoard(): a point on one side
+    const tip = h * 0.45;
+    const x0 = dir < 0 ? -w / 2 + tip : -w / 2;
+    const x1 = dir < 0 ? w / 2 : w / 2 - tip;
+    s.moveTo(x0, h / 2);
+    s.lineTo(x1, h / 2);
+    if (dir > 0) s.lineTo(w / 2, 0);
+    s.lineTo(x1, -h / 2);
+    s.lineTo(x0, -h / 2);
+    if (dir < 0) s.lineTo(-w / 2, 0);
+    s.closePath();
+  } else {
+    const r = h * (dir === 0 ? 0.2 : 0.22);
+    s.moveTo(-w / 2 + r, -h / 2);
+    s.lineTo(w / 2 - r, -h / 2);
+    s.absarc(w / 2 - r, -h / 2 + r, r, -Math.PI / 2, 0, false);
+    s.lineTo(w / 2, h / 2 - r);
+    s.absarc(w / 2 - r, h / 2 - r, r, 0, Math.PI / 2, false);
+    s.lineTo(-w / 2 + r, h / 2);
+    s.absarc(-w / 2 + r, h / 2 - r, r, Math.PI / 2, Math.PI, false);
+    s.lineTo(-w / 2, -h / 2 + r);
+    s.absarc(-w / 2 + r, -h / 2 + r, r, Math.PI, Math.PI * 1.5, false);
+  }
+  const geo = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: false, curveSegments: 6 });
+  geo.translate(0, 0, -depth / 2);
+  const m = mesh(geo, toon(color), parent, x, y, z);
+  m.castShadow = true;
+  return m;
+}
+
 /** A name sign on two posts, tilted back a little so the camera (above) sees it square on. */
 function roofSign(paint: Paint, r: Rect, parent: THREE.Object3D, w: number, x: number, y: number, z: number, postFrom: number): THREE.Group {
   const h = w / 4;
@@ -330,7 +367,7 @@ function roofSign(paint: Paint, r: Rect, parent: THREE.Object3D, w: number, x: n
   s.rotation.x = -0.24;
   parent.add(s);
   paint.plane(r, w, h, s, 0, 0, 0.04);
-  box(w + 0.14, h + 0.14, 0.1, INK, s, 0, 0, -0.03);
+  backing(s, w * 0.985, h * 0.94, 0.1, INK, 0, 0, -0.03);
   if (y - postFrom > 0.05) for (const sx of [-w * 0.32, w * 0.32]) cyl(0.07, 0.07, y - postFrom, INK, parent, x + sx, (y + postFrom) / 2, z - 0.12, 6);
   return s;
 }
@@ -854,8 +891,9 @@ export function buildLandmarks(scene: THREE.Scene, col: Colliders, night: boolea
     for (const [room, y, dx] of boards) {
       const r = ARROW[room];
       const w = 1.9 * (r[2] / 512);
-      box(w * 0.96, 0.38, 0.06, "#7d5332", g, dx, y, 0.13);
-      paint.plane(r, w, w * (r[3] / r[2]), g, dx, y, 0.17);
+      const bh = w * (r[3] / r[2]);
+      backing(g, w * 0.985, bh * 0.93, 0.06, INK, dx, y, 0.13, dx < 0 ? -1 : dx > 0 ? 1 : 0);
+      paint.plane(r, w, bh, g, dx, y, 0.17);
     }
     col.circle(2.9, 6.9, 0.25);
   }

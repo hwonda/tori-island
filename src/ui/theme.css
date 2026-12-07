@@ -278,6 +278,15 @@ input:focus-visible {
   flex-wrap: wrap;
   gap: 6px;
   margin: -2px 0 16px;
+  /* exactly two full lines, whatever the width: the rest of the list is cut off */
+  max-height: 70px;
+  overflow: hidden;
+}
+.chips .chip {
+  /* each line stretches edge to edge */
+  flex: 1 0 auto;
+  height: 32px;
+  padding-block: 0;
 }
 .chip {
   padding: 5px 11px;
@@ -339,6 +348,7 @@ input:focus-visible {
   color: var(--ink-soft);
   line-height: 1.2;
   text-align: center;
+  white-space: nowrap;
 }
 .pick.on {
   border-color: var(--ink);
@@ -468,6 +478,14 @@ input:focus-visible {
 .pill.timer.focus .dot {
   background: var(--terra);
   animation: pulse 1.6s ease-in-out infinite;
+}
+.pill.timer.held {
+  background: #ece7dc;
+  color: var(--ink-soft);
+}
+.pill.timer.held .dot {
+  background: var(--ink-soft);
+  animation: none;
 }
 .pill.timer.rest {
   background: #e7f2d8;

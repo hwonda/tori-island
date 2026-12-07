@@ -163,7 +163,9 @@ export function sign(
     g.textBaseline = "middle";
     g.fillText(text, cw / 2, ch / 2 + 4);
   });
-  const m = mesh(new THREE.PlaneGeometry(w, w / 4), new THREE.MeshBasicMaterial({ map: tex, transparent: true }), parent, x, y, z);
+  // alphaTest, not blending: the corners outside the rounded shape are cut away, so they never
+  // show as a rectangle (a blended plane writes depth there and hides what is drawn later)
+  const m = mesh(new THREE.PlaneGeometry(w, w / 4), new THREE.MeshBasicMaterial({ map: tex, alphaTest: 0.5 }), parent, x, y, z);
   if (o.ry) m.rotation.y = o.ry;
   return m;
 }

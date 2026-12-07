@@ -38,7 +38,7 @@ export interface HudState {
   prompt: string | null;
   seated: boolean;
   hasDesk: boolean;
-  mode: "book" | "note" | "pc";
+  mode: "rest" | "book" | "pc";
   todaySec: number;
   famSec: number;
   kind: Kind;
@@ -78,6 +78,7 @@ interface PeerView {
 
 function deskProp(mode: string | null): THREE.Object3D {
   const g = new THREE.Group();
+  if (mode === "rest") return g; // just resting: nothing on the desk
   if (mode === "pc") {
     box(0.5, 0.03, 0.36, "#c9ccd2", g, 0, 0.015, 0, { shadow: false });
     const lid = box(0.5, 0.34, 0.02, "#c9ccd2", g, 0, 0.18, -0.17, { shadow: false });
@@ -486,7 +487,7 @@ export class Game {
     this.net.send({ t: "jump" });
   }
 
-  setMode(mode: "book" | "note" | "pc"): void {
+  setMode(mode: "rest" | "book" | "pc"): void {
     this.study.mode = mode;
     this.store.set({ mode });
     if (this.seat == null) return;

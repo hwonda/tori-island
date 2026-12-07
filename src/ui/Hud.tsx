@@ -60,7 +60,7 @@ export function Hud({ store, game, study, settings, onSettings, onLeave, onEditC
       <div className="hud-tl">
         <PlacesButton store={store} onClick={() => setPlaces((v) => !v)} />
         {places && <PlacesMenu store={store} onGo={(r) => (game.goRoom(r), setPlaces(false))} onClose={() => setPlaces(false)} />}
-        <FocusTimer game={game} />
+        <FocusTimer game={game} store={store} />
         <GoalPill store={store} onEdit={() => setModal("goal")} />
       </div>
       <div className="hud-tr tools">
@@ -204,10 +204,13 @@ interface Pomo {
   len: "25" | "50";
   phase: "idle" | "focus" | "rest";
   end: number;
+  /** ms left while the focus countdown is held (not seated); absent while it runs */
+  left?: number;
 }
 const POMO: Record<Pomo["len"], [number, number]> = { "25": [25, 5], "50": [50, 10] };
 
-function FocusTimer({ game }: { game: Game }) {
+function FocusTimer({ game, store }: { game: Game; store: Store<HudState> }) {
+  const seated = useStore(store, (s) => s.seated);
   const [p, setP] = useState<Pomo>(() => load<Pomo>(KEYS.pomo, { len: "25", phase: "idle", end: 0 }));
   const [now, setNow] = useState(Date.now());
   const [open, setOpen] = useState(false);
@@ -219,8 +222,18 @@ function FocusTimer({ game }: { game: Game }) {
     const t = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(t);
   }, []);
+  // focus time only runs while seated: standing up holds it, sitting down again carries on
   useEffect(() => {
-    if (p.phase === "idle" || now < p.end) return;
+    if (p.phase !== "focus") return;
+    const t = Date.now();
+    if (!seated && p.left == null) set({ ...p, left: Math.max(0, p.end - t) });
+    else if (seated && p.left != null) {
+      setNow(t);
+      set({ len: p.len, phase: "focus", end: t + p.left });
+    }
+  }, [seated, p]);
+  useEffect(() => {
+    if (p.phase === "idle" || p.left != null || now < p.end) return;
     const [f, r] = POMO[p.len];
     if (p.phase === "focus") {
       set({ ...p, phase: "rest", end: Date.now() + r * 60_000 });
@@ -230,12 +243,16 @@ function FocusTimer({ game }: { game: Game }) {
       game.notify("다시 집중할 시간이에요", "break_end");
     }
   }, [now, p, game]);
-  const left = Math.max(0, Math.ceil((p.end - now) / 1000));
+  const held = p.phase === "focus" && p.left != null;
+  // rounded down, so a 50 minute timer starts at 49:59 rather than 50:00 (or 50:01)
+  const left = Math.max(0, Math.ceil((held ? p.left! : p.end - now) / 1000) - 1);
   const label =
-    p.phase === "idle" ? "집중 타이머" : `${p.phase === "focus" ? "집중" : "휴식"} ${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+    p.phase === "idle"
+      ? "집중 타이머"
+      : `${p.phase === "focus" ? (held ? "멈춤" : "집중") : "휴식"} ${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
   return (
     <div className="timer-wrap">
-      <button className={`pill timer ${p.phase}`} onClick={() => setOpen((v) => !v)}>
+      <button className={`pill timer ${p.phase}${held ? " held" : ""}`} title={held ? "자리에 앉으면 다시 흘러가요" : undefined} onClick={() => setOpen((v) => !v)}>
         <span className="dot" />
         {label}
       </button>
@@ -247,7 +264,9 @@ function FocusTimer({ game }: { game: Game }) {
                 key={len}
                 className="btn"
                 onClick={() => {
-                  set({ len, phase: "focus", end: Date.now() + POMO[len][0] * 60_000 });
+                  const t = Date.now();
+                  setNow(t);
+                  set(seated ? { len, phase: "focus", end: t + POMO[len][0] * 60_000 } : { len, phase: "focus", end: 0, left: POMO[len][0] * 60_000 });
                   setOpen(false);
                 }}
               >
@@ -462,11 +481,11 @@ function StudyCard({ store, game }: { store: Store<HudState>; game: Game }) {
       </label>
       {s.hasDesk && (
         <div className="seg">
+          <button className={s.mode === "rest" ? "on" : ""} onClick={() => game.setMode("rest")} title="그냥 쉬기">
+            ☕
+          </button>
           <button className={s.mode === "book" ? "on" : ""} onClick={() => game.setMode("book")} title="책">
             📖
-          </button>
-          <button className={s.mode === "note" ? "on" : ""} onClick={() => game.setMode("note")} title="필기">
-            ✏️
           </button>
           <button className={s.mode === "pc" ? "on" : ""} onClick={() => game.setMode("pc")} title="노트북">
             💻

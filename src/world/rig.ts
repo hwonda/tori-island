@@ -68,7 +68,7 @@ export type Workout = "run" | "bike" | "press" | "yoga";
 /** The motion for a seat: by the study mode when there is a desk, otherwise resting. */
 export function studyMotion(mode: string | null | undefined, seat: { desk?: unknown; act?: Workout }): Study {
   if (seat.act) return seat.act;
-  if (!seat.desk) return "rest";
+  if (!seat.desk || mode === "rest") return "rest";
   if (mode === "pc" || mode === "laptop") return "type";
   if (mode === "note" || mode === "write" || mode === "pen") return "write";
   return "read";

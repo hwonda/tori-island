@@ -8,7 +8,28 @@ import { FAMILIES, KIND_NAMES, STAGE_LEVELS, familyOf, fmtDuration, secToLevel, 
 import { iconSvg } from "../world/characters";
 import { ClaimModal } from "./Transfer";
 
-const JOBS = ["개발", "디자인", "기획", "마케팅", "공무원", "교사", "금융", "의료", "대학생"];
+// Most common first: the row shows as many as fit in two lines (see .chips).
+const JOBS = [
+  "개발", "디자인", "기획", "마케팅", "공무원", "임용", "금융", "회계", "의료", "간호", "법률", "어학",
+  "자격증", "대학생", "대학원", "수능", "편입", "공기업", "영업", "인사", "데이터", "연구", "창업", "예체능", "이직", "기타",
+];
+
+// A first name nobody has to think about: adjective, a space, the chosen animal ("졸린 다람쥐"); at most 8 letters.
+const ADJ = ["졸린", "느긋한", "씩씩한", "용감한", "배고픈", "포근한", "성실한", "말랑한", "꾸준한", "차분한", "든든한", "수줍은", "엉뚱한", "부지런한", "반짝이는", "똑똑한", "명랑한", "조용한"];
+const NAME_WORDS: Record<Family, { adj: string[]; noun: string[] }> = {
+  seed: { adj: ["볼빵빵", "잽싼", "야무진"], noun: ["도토리", "다람쥐"] },
+  egg: { adj: ["밤샘", "슬기로운", "눈큰"], noun: ["부엉이"] },
+  rabbit: { adj: ["깡총", "귀쫑긋", "폴짝"], noun: ["토끼"] },
+  turtle: { adj: ["느릿한", "한결같은", "단단한"], noun: ["거북이"] },
+};
+const any = <T,>(a: T[]): T => a[Math.floor(Math.random() * a.length)];
+function randomName(f: Family): string {
+  for (let i = 0; i < 20; i++) {
+    const n = any([...ADJ, ...NAME_WORDS[f].adj]) + " " + any(NAME_WORDS[f].noun);
+    if ([...n].length <= 8) return n;
+  }
+  return NAME_WORDS[f].noun[0];
+}
 const FAMILY_NAMES: Record<Family, string> = { seed: "다람쥐 가족", egg: "부엉이 가족", rabbit: "토끼 가족", turtle: "거북이 가족" };
 
 export function Icon({ kind, size = 56 }: { kind: string; size?: number }) {
@@ -16,9 +37,20 @@ export function Icon({ kind, size = 56 }: { kind: string; size?: number }) {
 }
 
 export function Onboarding({ study, initial, onEnter }: { study: Study; initial: SavedProfile | null; onEnter: (p: SavedProfile) => void }) {
-  const [name, setName] = useState(initial?.name ?? "");
+  // a first visit starts on a random animal (one of 도토리, 다람쥐, 부엉이, 토끼, 거북이), named to match
+  const [first] = useState(() => {
+    const f = any(["seed", "seed", "egg", "rabbit", "turtle"] as Family[]);
+    return { pick: initial?.pick ?? FAMILIES[f][0], name: "" };
+  });
+  const [pick, setPickRaw] = useState<Kind>(first.pick);
+  const [name, setName] = useState(() => initial?.name?.trim() || randomName(familyOf(first.pick)));
+  // the suggested name follows the chosen animal until the visitor types their own
+  const [auto, setAuto] = useState(!initial?.name?.trim());
   const [job, setJob] = useState(initial?.job ?? "");
-  const [pick, setPick] = useState<Kind>(initial?.pick ?? "seed");
+  const setPick = (k: Kind) => {
+    if (auto && familyOf(k) !== familyOf(pick)) setName(randomName(familyOf(k)));
+    setPickRaw(k);
+  };
   const [claim, setClaim] = useState(false);
   const family: Family = familyOf(pick);
 
@@ -31,11 +63,10 @@ export function Onboarding({ study, initial, onEnter }: { study: Study; initial:
     return secToLevel(STAGE_LEVELS[stage - 1]) - study.famSec(f);
   };
 
-  const ok = [...name.trim()].length > 0;
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!ok) return;
-    onEnter({ name: [...name.trim()].slice(0, 8).join(""), job: [...job.trim()].slice(0, 12).join(""), family, pick, band: initial?.band ?? null });
+    // left empty: a random adjective + animal instead of refusing to enter
+    onEnter({ name: [...(name.trim() || randomName(family))].slice(0, 8).join(""), job: [...job.trim()].slice(0, 12).join(""), family, pick, band: initial?.band ?? null });
   };
 
   return (
@@ -58,10 +89,10 @@ export function Onboarding({ study, initial, onEnter }: { study: Study; initial:
         </header>
         <label className="field">
           <span>이름</span>
-          <input value={name} maxLength={8} onChange={(e) => setName(e.target.value)} placeholder="광장에서 불릴 이름 (8자)" autoFocus />
+          <input value={name} maxLength={8} onChange={(e) => (setAuto(false), setName(e.target.value))} placeholder="비워 두면 이름을 지어 드려요 (8자)" autoFocus />
         </label>
         <label className="field">
-          <span>준비하는 분야</span>
+          <span>분야</span>
           <input value={job} maxLength={12} onChange={(e) => setJob(e.target.value)} placeholder="예: 개발, 공무원 (선택)" />
         </label>
         <div className="chips">
@@ -91,7 +122,13 @@ export function Onboarding({ study, initial, onEnter }: { study: Study; initial:
                     >
                       <Icon kind={k} />
                       <b>{KIND_NAMES[k]}</b>
-                      {!open && <small>Lv.{STAGE_LEVELS[i - 1]}까지 {fmtDuration(left(k, f), true)}</small>}
+                      {!open && (
+                        <small>
+                          Lv.{STAGE_LEVELS[i - 1]}까지
+                          <br />
+                          {fmtDuration(left(k, f), true)}
+                        </small>
+                      )}
                     </button>
                   );
                 })}
@@ -99,7 +136,7 @@ export function Onboarding({ study, initial, onEnter }: { study: Study; initial:
             </fieldset>
           ))}
         </div>
-        <button className="btn primary big" disabled={!ok}>
+        <button className="btn primary big">
           광장으로 들어가기
         </button>
         <div className="onboard-links">

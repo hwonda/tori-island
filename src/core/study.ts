@@ -69,7 +69,7 @@ interface StudyData {
   day: string;
   todaySec: number;
   totalSec: number;
-  mode: "book" | "note" | "pc";
+  mode: "rest" | "book" | "pc";
   fam: Record<Family, number>;
   goal?: { day: string; text: string };
 }
@@ -83,7 +83,7 @@ export class Study {
 
   constructor() {
     const raw = load<Partial<StudyData>>(KEYS.study, {});
-    this.d = { day: kstDay(), todaySec: 0, totalSec: 0, mode: "book", ...raw, fam: { egg: 0, seed: 0, rabbit: 0, turtle: 0, ...(raw.fam || {}) } };
+    this.d = { day: kstDay(), todaySec: 0, totalSec: 0, mode: "book", ...raw, ...((raw.mode as string) === "note" ? { mode: "book" as const } : {}), fam: { egg: 0, seed: 0, rabbit: 0, turtle: 0, ...(raw.fam || {}) } };
     this.rollDay();
   }
 
@@ -102,10 +102,10 @@ export class Study {
   get total(): number {
     return this.d.totalSec;
   }
-  get mode(): "book" | "note" | "pc" {
+  get mode(): "rest" | "book" | "pc" {
     return this.d.mode;
   }
-  set mode(m: "book" | "note" | "pc") {
+  set mode(m: "rest" | "book" | "pc") {
     this.d.mode = m;
     this.save();
   }
