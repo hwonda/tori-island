@@ -1007,8 +1007,9 @@ export class Village extends DurableObject<Env> {
         } else this.send(ws, { t: "study", study: this.mergeStudy(i.anon, m) });
         break;
       case "alive":
-        // credit first, so a confirm after a long gap does not count the gap
-        this.credit(i, Date.now(), false);
+        // credit first when the gap was long, so a confirm after it does not count the gap.
+        // Not on every "alive" (one a minute while active): each credit writes rows.
+        if (Date.now() - (i.aliveAt || 0) > 5 * 60 * 1000) this.credit(i, Date.now(), false);
         i.aliveAt = Date.now();
         this.save(ws, i);
         break;

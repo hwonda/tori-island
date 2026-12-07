@@ -704,7 +704,9 @@ export class Game {
       this.toast(`${josa(KIND_NAMES[next], "으로/로")} 자랐어요!`);
       this.refreshStudy();
     }
-    if (performance.now() - this.studySentAt > 60_000) this.flushStudy();
+    // every 5 minutes (and at once on standing up or leaving): each sync makes the server write
+    // rows, and the free plan allows 100,000 row writes a day
+    if (performance.now() - this.studySentAt > 300_000) this.flushStudy();
   }
 
   private flushStudy(force = false): void {
@@ -1159,9 +1161,10 @@ export class Game {
     root.position.y += (ground - root.position.y) * Math.min(1, dt * 14);
 
     this.doorLock = Math.max(0, this.doorLock - dt);
-    // network position: 10 Hz while moving, plus a final update when stopping
+    // network position: 5 Hz while moving, plus a final update when stopping
     const now = performance.now();
-    if (now - this.lastSent > 100 && root.position.distanceToSquared(this.sentPos) > 0.0004) {
+    // 5 Hz: others see the walk smoothed between updates, and it halves the billed messages
+    if (now - this.lastSent > 200 && root.position.distanceToSquared(this.sentPos) > 0.0004) {
       this.lastSent = now;
       this.sentPos.copy(root.position);
       this.net.send({ t: "move", x: root.position.x, y: root.position.y, z: root.position.z, ry: root.rotation.y, w: moving });
