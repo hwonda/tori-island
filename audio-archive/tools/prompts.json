@@ -1,0 +1,736 @@
+[
+ {
+  "path": "sfx/game/jump.mp3",
+  "kind": "sfx",
+  "seconds": 0.6,
+  "prompt": "cute bouncy cartoon jump boing, soft and short, cozy game sound effect"
+ },
+ {
+  "path": "sfx/game/door.mp3",
+  "kind": "sfx",
+  "seconds": 1.5,
+  "prompt": "wooden cottage door opening with a tiny shop bell jingle, cozy game sound"
+ },
+ {
+  "path": "sfx/game/sit.mp3",
+  "kind": "sfx",
+  "seconds": 0.6,
+  "prompt": "soft plop of a small character sitting on a cushioned wooden chair, gentle"
+ },
+ {
+  "path": "sfx/game/emote.mp3",
+  "kind": "sfx",
+  "seconds": 0.6,
+  "prompt": "cheerful two-note chime pop, friendly hello greeting, cute UI sound"
+ },
+ {
+  "path": "sfx/game/laugh.mp3",
+  "kind": "sfx",
+  "seconds": 1.0,
+  "prompt": "tiny cute squeaky cartoon giggle, high pitched little animal laughing, playful"
+ },
+ {
+  "path": "sfx/game/sad.mp3",
+  "kind": "sfx",
+  "seconds": 1.0,
+  "prompt": "soft descending sad trombone-like toy whistle, gentle and cute, short"
+ },
+ {
+  "path": "sfx/game/party.mp3",
+  "kind": "sfx",
+  "seconds": 1.3,
+  "prompt": "party popper confetti burst with a sparkly celebratory chime, cute"
+ },
+ {
+  "path": "sfx/game/fart.mp3",
+  "kind": "sfx",
+  "seconds": 0.7,
+  "prompt": "short silly cartoon toot, comedic and cute, not gross"
+ },
+ {
+  "path": "sfx/game/cheer.mp3",
+  "kind": "sfx",
+  "seconds": 1.2,
+  "prompt": "warm sparkling heart pop with soft bell glitter, receiving encouragement, cozy game"
+ },
+ {
+  "path": "sfx/game/grow.mp3",
+  "kind": "sfx",
+  "seconds": 2.5,
+  "prompt": "magical growth evolution shimmer rising, glittering harp sweep ending in a bright chime, cozy game level up"
+ },
+ {
+  "path": "sfx/game/shutter.mp3",
+  "kind": "sfx",
+  "seconds": 0.6,
+  "prompt": "vintage film camera shutter click with a tiny winding sound"
+ },
+ {
+  "path": "sfx/game/levelup.mp3",
+  "kind": "sfx",
+  "seconds": 1.8,
+  "prompt": "cheerful short level up jingle, marimba and glockenspiel arpeggio up, cute game"
+ },
+ {
+  "path": "sfx/ui/timer_done.mp3",
+  "kind": "sfx",
+  "seconds": 2.0,
+  "prompt": "gentle wooden kitchen timer ding, soft bell, pleasant, study pomodoro finished"
+ },
+ {
+  "path": "sfx/ui/break_end.mp3",
+  "kind": "sfx",
+  "seconds": 1.5,
+  "prompt": "soft rising three note marimba chime, time to focus again, gentle"
+ },
+ {
+  "path": "sfx/ui/notice.mp3",
+  "kind": "sfx",
+  "seconds": 0.7,
+  "prompt": "soft bubbly notification pop, cozy friendly UI sound"
+ },
+ {
+  "path": "sfx/ui/wish_hang.mp3",
+  "kind": "sfx",
+  "seconds": 2.0,
+  "prompt": "hanging a glowing star on a tree, twinkling magical sparkle with soft wind chimes"
+ },
+ {
+  "path": "bgm/cafe1.mp3",
+  "kind": "music",
+  "seconds": 120,
+  "prompt": "Warm lofi cafe jazz for studying. Soft Rhodes piano, upright bass, brushed drums, gentle vinyl crackle. Relaxed 80 BPM, cozy afternoon coffee shop, unobtrusive background music, seamless and calm, no vocals."
+ },
+ {
+  "path": "bgm/cafe2.mp3",
+  "kind": "music",
+  "seconds": 120,
+  "prompt": "Bossa nova acoustic guitar and soft flute duet for a sunny small cafe. Light shaker percussion, mellow and warm, 90 BPM, calm study background music, no vocals."
+ },
+ {
+  "path": "bgm/cafe3.mp3",
+  "kind": "music",
+  "seconds": 120,
+  "prompt": "Gentle chillhop with mellow electric piano, soft muted trumpet and lazy hip hop beat, sunshine cafe mood, relaxing focus music, no vocals."
+ },
+ {
+  "path": "bgm/xmas1.mp3",
+  "kind": "music",
+  "seconds": 120,
+  "prompt": "Cozy instrumental Christmas lofi. Celesta and glockenspiel melody over soft piano chords, sleigh bells, warm bass, snowy village evening, calm study music, original melody, no vocals."
+ },
+ {
+  "path": "bgm/xmas2.mp3",
+  "kind": "music",
+  "seconds": 120,
+  "prompt": "Gentle winter waltz with music box, pizzicato strings and soft harp, snow falling in a small village square, warm and peaceful, original melody, no vocals."
+ },
+ {
+  "path": "bgm/xmas3.mp3",
+  "kind": "music",
+  "seconds": 120,
+  "prompt": "Soft jazzy holiday piano trio, brushed snare and walking bass, fireplace warmth, slow and calm, original tune, instrumental."
+ },
+ {
+  "path": "bgm/fire1.mp3",
+  "kind": "sfx",
+  "seconds": 30,
+  "prompt": "cozy crackling fireplace in a wooden cabin, gentle pops and soft hiss, warm and calm, seamless loop",
+  "loop": true,
+  "influence": 0.45
+ },
+ {
+  "path": "bgm/rain1.mp3",
+  "kind": "sfx",
+  "seconds": 30,
+  "prompt": "gentle steady rain on an attic roof and skylight, soft and soothing, no thunder, seamless loop",
+  "loop": true,
+  "influence": 0.45
+ },
+ {
+  "path": "bgm/rain2.mp3",
+  "kind": "sfx",
+  "seconds": 30,
+  "prompt": "light rain pattering on a window with occasional water drips from the gutter, calm, seamless loop",
+  "loop": true,
+  "influence": 0.45
+ },
+ {
+  "path": "bgm/rain3.mp3",
+  "kind": "sfx",
+  "seconds": 30,
+  "prompt": "medium rain on a wooden roof with a very distant soft rumble of thunder, cozy indoors, seamless loop",
+  "loop": true,
+  "influence": 0.45
+ },
+ {
+  "path": "bgm/hall1.mp3",
+  "kind": "music",
+  "seconds": 150,
+  "prompt": "Gentle cinematic piano and strings for a small cozy cinema hall before the film starts. Warm, hopeful, slow, quiet enough for studying, original melody, instrumental."
+ },
+ {
+  "path": "bgm/hall2.mp3",
+  "kind": "music",
+  "seconds": 150,
+  "prompt": "Soft old-movie theater lobby music: muted jazz trumpet, upright bass, brushed drums and piano, nostalgic and relaxed, low volume study background, instrumental."
+ },
+ {
+  "path": "ambience/plaza_day.mp3",
+  "kind": "sfx",
+  "seconds": 30,
+  "prompt": "sunny village square ambience with distant birdsong, light breeze in trees, faint fountain, peaceful, seamless loop",
+  "loop": true,
+  "influence": 0.45
+ },
+ {
+  "path": "ambience/plaza_night.mp3",
+  "kind": "sfx",
+  "seconds": 30,
+  "prompt": "quiet village at night with crickets and soft wind, occasional distant owl, calm, seamless loop",
+  "loop": true,
+  "influence": 0.45
+ },
+ {
+  "path": "ambience/plaza_snow.mp3",
+  "kind": "sfx",
+  "seconds": 30,
+  "prompt": "snowy winter village evening, soft wind, very faint sleigh bells far away, muffled and peaceful, seamless loop",
+  "loop": true,
+  "influence": 0.45
+ },
+ {
+  "path": "ambience/library_room.mp3",
+  "kind": "sfx",
+  "seconds": 30,
+  "prompt": "quiet library room tone, occasional page turning and soft pencil writing, distant clock ticking, seamless loop",
+  "loop": true,
+  "influence": 0.45
+ },
+ {
+  "path": "ambience/cafe_room.mp3",
+  "kind": "sfx",
+  "seconds": 30,
+  "prompt": "small cozy cafe ambience, soft murmur, cups clinking, espresso machine in background, seamless loop",
+  "loop": true,
+  "influence": 0.45
+ },
+ {
+  "path": "ambience/cinema_room.mp3",
+  "kind": "sfx",
+  "seconds": 30,
+  "prompt": "small cinema hall before a movie, soft murmur and seats creaking, projector whir, quiet, seamless loop",
+  "loop": true,
+  "influence": 0.45
+ },
+ {
+  "path": "ambience/rooftop_dawn.mp3",
+  "kind": "sfx",
+  "seconds": 30,
+  "prompt": "city rooftop at dawn, gentle wind, distant traffic hum, morning birds, calm, seamless loop",
+  "loop": true,
+  "influence": 0.45
+ },
+ {
+  "path": "ambience/summer_cicada.mp3",
+  "kind": "sfx",
+  "seconds": 30,
+  "prompt": "summer afternoon cicadas and gentle breeze in a park, relaxing, seamless loop",
+  "loop": true,
+  "influence": 0.45
+ },
+ {
+  "path": "ambience/ocean_waves.mp3",
+  "kind": "sfx",
+  "seconds": 30,
+  "prompt": "gentle ocean waves on a sandy beach, calm and steady, seamless loop",
+  "loop": true,
+  "influence": 0.45
+ },
+ {
+  "path": "ambience/forest_stream.mp3",
+  "kind": "sfx",
+  "seconds": 30,
+  "prompt": "small forest stream bubbling with birds, peaceful, seamless loop",
+  "loop": true,
+  "influence": 0.45
+ },
+ {
+  "path": "music/lofi_study1.mp3",
+  "kind": "music",
+  "seconds": 150,
+  "prompt": "Classic lofi hip hop study beat: dusty drums, warm Rhodes chords, mellow bass, vinyl crackle, 75 BPM, instrumental."
+ },
+ {
+  "path": "music/lofi_study2.mp3",
+  "kind": "music",
+  "seconds": 150,
+  "prompt": "Lofi study beat with soft nylon guitar and gentle kalimba, rainy window mood, 70 BPM, instrumental."
+ },
+ {
+  "path": "music/lofi_night.mp3",
+  "kind": "music",
+  "seconds": 150,
+  "prompt": "Late night lofi with deep soft bass, mellow synth pads and slow beat, midnight study session, instrumental."
+ },
+ {
+  "path": "music/morning_acoustic.mp3",
+  "kind": "music",
+  "seconds": 150,
+  "prompt": "Bright gentle morning acoustic guitar and ukulele with light claps, fresh start of the day, calm study, instrumental."
+ },
+ {
+  "path": "music/night_piano.mp3",
+  "kind": "music",
+  "seconds": 150,
+  "prompt": "Solo soft piano at night, slow and reflective, warm reverb, calm focus music, original melody."
+ },
+ {
+  "path": "music/focus_ambient.mp3",
+  "kind": "music",
+  "seconds": 180,
+  "prompt": "Ambient focus soundscape with slow evolving warm synth pads and soft piano notes, no drums, deep concentration, instrumental."
+ },
+ {
+  "path": "music/spring_village.mp3",
+  "kind": "music",
+  "seconds": 120,
+  "prompt": "Cheerful spring village theme with pizzicato strings, flute and glockenspiel, light and cute, cozy game music, instrumental."
+ },
+ {
+  "path": "music/summer_breeze.mp3",
+  "kind": "music",
+  "seconds": 120,
+  "prompt": "Breezy summer afternoon theme with ukulele, marimba and soft steel drums, relaxed, cozy game music, instrumental."
+ },
+ {
+  "path": "music/autumn_leaves.mp3",
+  "kind": "music",
+  "seconds": 120,
+  "prompt": "Autumn theme with warm acoustic guitar, cello and soft accordion, nostalgic and cozy, instrumental."
+ },
+ {
+  "path": "music/winter_snow.mp3",
+  "kind": "music",
+  "seconds": 120,
+  "prompt": "Quiet winter snowfall theme with music box, celesta and soft strings, peaceful, instrumental."
+ },
+ {
+  "path": "music/title_theme.mp3",
+  "kind": "music",
+  "seconds": 60,
+  "prompt": "Warm welcoming title theme for a cozy study village game: gentle piano, strings and glockenspiel, hopeful, memorable original melody, instrumental."
+ },
+ {
+  "path": "music/break_time.mp3",
+  "kind": "music",
+  "seconds": 90,
+  "prompt": "Light playful break-time music with bouncy marimba and soft whistling-like flute, relaxed five minute break, instrumental."
+ },
+ {
+  "path": "music/celebration.mp3",
+  "kind": "music",
+  "seconds": 30,
+  "prompt": "Short joyful celebration fanfare with brass, bells and cheerful drums, congratulations on passing the exam, instrumental."
+ },
+ {
+  "path": "music/rain_piano.mp3",
+  "kind": "music",
+  "seconds": 150,
+  "prompt": "Soft piano with light rain mood, melancholic but warm, slow, study music, instrumental."
+ },
+ {
+  "path": "music/cabin_guitar.mp3",
+  "kind": "music",
+  "seconds": 150,
+  "prompt": "Fireside acoustic fingerstyle guitar in a forest cabin, warm and intimate, slow, instrumental."
+ },
+ {
+  "path": "music/cafe_jazz_long.mp3",
+  "kind": "music",
+  "seconds": 180,
+  "prompt": "Smooth cafe jazz trio, piano, double bass and brushes, mid tempo, relaxed afternoon, instrumental."
+ },
+ {
+  "path": "music/cinema_intro.mp3",
+  "kind": "music",
+  "seconds": 30,
+  "prompt": "Short charming cinema opening jingle, warm orchestra swell with a small bell ending, like the start of a film in a small town theater, instrumental."
+ },
+ {
+  "path": "sfx/ui/click.mp3",
+  "kind": "sfx",
+  "seconds": 0.5,
+  "prompt": "soft wooden UI click, cute and short",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/ui/hover.mp3",
+  "kind": "sfx",
+  "seconds": 0.5,
+  "prompt": "very soft tiny bubble blip for UI hover",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/ui/toggle_on.mp3",
+  "kind": "sfx",
+  "seconds": 0.5,
+  "prompt": "soft switch toggle on, rising tiny chime",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/ui/toggle_off.mp3",
+  "kind": "sfx",
+  "seconds": 0.5,
+  "prompt": "soft switch toggle off, falling tiny tick",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/ui/open_panel.mp3",
+  "kind": "sfx",
+  "seconds": 0.7,
+  "prompt": "paper card sliding open with a soft whoosh",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/ui/close_panel.mp3",
+  "kind": "sfx",
+  "seconds": 0.6,
+  "prompt": "paper card sliding closed, soft whoosh",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/ui/error_soft.mp3",
+  "kind": "sfx",
+  "seconds": 0.6,
+  "prompt": "gentle soft low double boop, polite error, not harsh",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/ui/success.mp3",
+  "kind": "sfx",
+  "seconds": 1.0,
+  "prompt": "bright happy success chime, two notes up, cute",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/ui/message_in.mp3",
+  "kind": "sfx",
+  "seconds": 0.6,
+  "prompt": "soft chat message received pop",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/ui/message_out.mp3",
+  "kind": "sfx",
+  "seconds": 0.5,
+  "prompt": "soft whoosh pop for sending a chat message",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/ui/coin.mp3",
+  "kind": "sfx",
+  "seconds": 0.6,
+  "prompt": "cute sparkly coin collect sound",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/ui/heart.mp3",
+  "kind": "sfx",
+  "seconds": 0.8,
+  "prompt": "soft heart pop with a warm sparkle",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/ui/countdown_tick.mp3",
+  "kind": "sfx",
+  "seconds": 0.5,
+  "prompt": "soft wooden clock tick",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/ui/typing.mp3",
+  "kind": "sfx",
+  "seconds": 3.0,
+  "prompt": "quiet laptop keyboard typing, soft keys",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/study/page_flip.mp3",
+  "kind": "sfx",
+  "seconds": 0.8,
+  "prompt": "single book page turning, crisp paper",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/study/pencil_write.mp3",
+  "kind": "sfx",
+  "seconds": 2.5,
+  "prompt": "pencil writing on paper, gentle scribble",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/study/book_close.mp3",
+  "kind": "sfx",
+  "seconds": 0.7,
+  "prompt": "hardcover book closing softly",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/study/mug_set.mp3",
+  "kind": "sfx",
+  "seconds": 0.6,
+  "prompt": "ceramic coffee mug placed on a wooden table",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/study/stretch.mp3",
+  "kind": "sfx",
+  "seconds": 1.2,
+  "prompt": "cute little character stretching with a happy sigh, cartoon",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/study/yawn.mp3",
+  "kind": "sfx",
+  "seconds": 1.2,
+  "prompt": "tiny cute cartoon yawn, sleepy little animal",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/study/stamp.mp3",
+  "kind": "sfx",
+  "seconds": 0.6,
+  "prompt": "rubber stamp pressing on paper, satisfying thunk",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/game/footstep_grass.mp3",
+  "kind": "sfx",
+  "seconds": 1.5,
+  "prompt": "soft small footsteps on grass, four light steps",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/game/footstep_wood.mp3",
+  "kind": "sfx",
+  "seconds": 1.5,
+  "prompt": "small light footsteps on a wooden floor, four steps",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/game/footstep_snow.mp3",
+  "kind": "sfx",
+  "seconds": 1.5,
+  "prompt": "small soft footsteps crunching in fresh snow, four steps",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/game/footstep_stone.mp3",
+  "kind": "sfx",
+  "seconds": 1.5,
+  "prompt": "small light footsteps on stone pavement, four steps",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/game/land.mp3",
+  "kind": "sfx",
+  "seconds": 0.5,
+  "prompt": "soft cartoon landing thump after a small jump",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/game/squirrel_chirp.mp3",
+  "kind": "sfx",
+  "seconds": 0.8,
+  "prompt": "cute small squirrel chirp, friendly",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/game/owl_hoot.mp3",
+  "kind": "sfx",
+  "seconds": 1.2,
+  "prompt": "soft gentle cute owl hoot, two notes",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/game/owlet_peep.mp3",
+  "kind": "sfx",
+  "seconds": 0.7,
+  "prompt": "tiny baby bird peep, very cute",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/game/hello_wave.mp3",
+  "kind": "sfx",
+  "seconds": 0.8,
+  "prompt": "friendly cartoon hello whistle chirp",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/game/clap.mp3",
+  "kind": "sfx",
+  "seconds": 1.2,
+  "prompt": "small group of light cheerful claps",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/game/applause.mp3",
+  "kind": "sfx",
+  "seconds": 3.0,
+  "prompt": "warm audience applause in a small theater",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/game/curtain.mp3",
+  "kind": "sfx",
+  "seconds": 2.5,
+  "prompt": "heavy velvet stage curtain opening with a soft swoosh",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/game/projector_start.mp3",
+  "kind": "sfx",
+  "seconds": 2.0,
+  "prompt": "old film projector starting up and running, clicking reel",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/game/popcorn.mp3",
+  "kind": "sfx",
+  "seconds": 1.5,
+  "prompt": "popcorn popping, a few cheerful pops",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/game/bell_ring.mp3",
+  "kind": "sfx",
+  "seconds": 1.5,
+  "prompt": "small brass hand bell ringing, announcement",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/game/gong_soft.mp3",
+  "kind": "sfx",
+  "seconds": 2.5,
+  "prompt": "soft meditation gong, calm start of focus session",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/game/wish_star.mp3",
+  "kind": "sfx",
+  "seconds": 2.0,
+  "prompt": "twinkling shooting star sparkle, magical, gentle",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/game/firework.mp3",
+  "kind": "sfx",
+  "seconds": 2.5,
+  "prompt": "small firework whistle and pop with sparkle crackle, celebration",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/game/snow_crunch.mp3",
+  "kind": "sfx",
+  "seconds": 0.7,
+  "prompt": "single soft crunch in snow",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/game/water_splash.mp3",
+  "kind": "sfx",
+  "seconds": 0.8,
+  "prompt": "small cute water splash",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/game/leaves_rustle.mp3",
+  "kind": "sfx",
+  "seconds": 1.2,
+  "prompt": "bush leaves rustling as a small animal passes",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/game/teleport.mp3",
+  "kind": "sfx",
+  "seconds": 1.2,
+  "prompt": "soft magical whoosh with sparkles, moving to another place",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/game/unlock.mp3",
+  "kind": "sfx",
+  "seconds": 1.5,
+  "prompt": "cute unlock sound, small key turn and a sparkle chime, new character unlocked",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/game/badge.mp3",
+  "kind": "sfx",
+  "seconds": 1.8,
+  "prompt": "achievement badge earned, bright sparkle chime with soft whoosh",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/game/streak.mp3",
+  "kind": "sfx",
+  "seconds": 1.5,
+  "prompt": "warm flame whoosh with a happy chime, daily streak continued",
+  "loop": false,
+  "influence": 0.45
+ },
+ {
+  "path": "sfx/game/pass_bell.mp3",
+  "kind": "sfx",
+  "seconds": 2.5,
+  "prompt": "celebratory bell peal with cheerful chime, good news announcement",
+  "loop": false,
+  "influence": 0.45
+ }
+]
