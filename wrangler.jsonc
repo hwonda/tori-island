@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tori-island",
+  "main": "worker/index.ts",
+  "compatibility_date": "2025-06-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/room/*", "/health"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "VILLAGE", "class_name": "Village" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Village"] }],
+  "vars": { "MAX_USERS": "100", "ALLOWED_ORIGINS": "", "BANNED_WORDS": "" }
+  // Optional secret: `wrangler secret put UID_SALT` (salts the public user id hash)
+}

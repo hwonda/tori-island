@@ -1,0 +1,17 @@
+node_modules
+dist
+.wrangler
+.dev.vars
+
+# Not published: AI-generated audio (licence depends on the generating account's plan) and
+# internal planning notes. They stay on the developer's machine; `npm run deploy` still ships
+# the audio because it uploads the local dist/. Only the self-synthesized carols are in git.
+public/bgm/*
+!public/bgm/carol_*.mp3
+public/sfx/
+audio-archive/ambience/
+audio-archive/music/
+audio-archive/sfx/
+audio-archive/bgm/
+docs/
+.DS_Store
